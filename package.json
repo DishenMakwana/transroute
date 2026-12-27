@@ -3,15 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "rm -rf .next && next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "knip": "knip",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
-    "test": "bun run src/db/test-api.ts"
+    "test": "bun run src/db/test-api.ts",
+    "db:migrate": "drizzle-kit migrate",
+    "db:sync": "bun run scripts/sync-transports.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",
@@ -20,7 +22,7 @@
     "framer-motion": "^12.4.7",
     "geist": "^1.8.1",
     "lucide-react": "^0.475.0",
-    "next": "^16.4.2",
+    "next": "16.5.3",
     "pg": "^8.13.1",
     "postcss": "^8.5.1",
     "react": "^19.0.0",
@@ -33,12 +35,12 @@
   "devDependencies": {
     "@types/node": "^22.13.1",
     "@types/pg": "^8.11.11",
-    "@types/react": "^19.0.8",
+    "@types/react": "19.3.4",
     "@types/react-dom": "^19.0.3",
     "babel-plugin-react-compiler": "^1.0.0",
     "drizzle-kit": "^0.30.4",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.3",
     "knip": "^5",
     "prettier": "^3.9.10",
     "typescript": "^5.7.3"
